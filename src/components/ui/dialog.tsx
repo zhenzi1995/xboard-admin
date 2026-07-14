@@ -1,0 +1,57 @@
+import * as DialogPrimitive from '@radix-ui/react-dialog';
+import { X } from 'lucide-react';
+import type * as React from 'react';
+import type { ReactNode } from 'react';
+import { cn } from '@/lib/utils';
+
+export function Dialog(props: DialogPrimitive.DialogProps) {
+  return <DialogPrimitive.Root {...props} />;
+}
+
+export function DialogTrigger(props: DialogPrimitive.DialogTriggerProps) {
+  return <DialogPrimitive.Trigger {...props} />;
+}
+
+export function DialogPortal(props: DialogPrimitive.DialogPortalProps) {
+  return <DialogPrimitive.Portal {...props} />;
+}
+
+export function DialogClose(props: DialogPrimitive.DialogCloseProps) {
+  return <DialogPrimitive.Close {...props} />;
+}
+
+export function DialogContent({ className, children, ...props }: DialogPrimitive.DialogContentProps & { children: ReactNode }) {
+  return (
+    <DialogPortal>
+      <DialogPrimitive.Overlay className='fixed inset-0 z-50 bg-black/70 backdrop-blur-sm' />
+      <DialogPrimitive.Content
+        className={cn('fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-border bg-card p-6 shadow-2xl', className)}
+        {...props}
+      >
+        {children}
+        <DialogPrimitive.Close
+          style={{
+            position: 'absolute',
+            top: '1rem',
+            right: '1rem',
+          }}
+          className='rounded-md p-1 text-muted-foreground transition-all duration-200 ease-out hover:bg-secondary active:scale-90'
+        >
+          <X className='size-4' />
+        </DialogPrimitive.Close>
+      </DialogPrimitive.Content>
+    </DialogPortal>
+  );
+}
+
+export function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn('flex flex-col gap-2 text-left', className)} {...props} />;
+}
+
+export function DialogTitle({ className, ...props }: DialogPrimitive.DialogTitleProps) {
+  return <DialogPrimitive.Title className={cn('text-lg font-semibold', className)} {...props} />;
+}
+
+export function DialogDescription({ className, ...props }: DialogPrimitive.DialogDescriptionProps) {
+  return <DialogPrimitive.Description className={cn('text-sm text-muted-foreground', className)} {...props} />;
+}
